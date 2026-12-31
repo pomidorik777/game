@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Breach // Debug Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="game-frame" aria-label="Игровое поле">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div class="hud top-hud">
+        <div class="brand"><span class="dot"></span> NEON BREACH</div>
+        <div class="status"><span id="waveLabel">WAVE 1</span><span id="fpsLabel">60 FPS</span></div>
+      </div>
+      <div class="hud crosshair" id="crosshair">+</div>
+      <div class="hud bottom-hud">
+        <div class="stat"><span class="label">HP</span><strong id="hpLabel">100</strong></div>
+        <div class="health-bar"><i id="healthFill"></i></div>
+        <div class="ammo"><span id="ammoLabel">12</span><small>/ ∞</small></div>
+        <div class="hint">WASD move · mouse aim · click fire · Tab debug menu</div>
+      </div>
+      <div class="overlay" id="startOverlay">
+        <div class="panel start-panel">
+          <p class="eyebrow">SINGLE PLAYER / SANDBOX</p>
+          <h1>ENTER THE<br><em>BREACH</em></h1>
+          <p>Очисти неоновую арену от дронов. Это твоя собственная тестовая игра: debug-режимы доступны в меню по <kbd>Tab</kbd>.</p>
+          <button id="startButton">ЗАПУСТИТЬ СИМУЛЯЦИЮ</button>
+          <div class="controls"><span><kbd>W A S D</kbd> движение</span><span><kbd>ЛКМ</kbd> огонь</span><span><kbd>Tab</kbd> меню</span></div>
+        </div>
+      </div>
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="panel pause-panel"><p class="eyebrow">SIMULATION PAUSED</p><h2>ПАУЗА</h2><p>Нажми <kbd>Tab</kbd>, чтобы вернуться в игру.</p></div>
+      </div>
+      <div class="debug-menu hidden" id="debugMenu">
+        <div class="menu-head"><div><p class="eyebrow">LOCAL DEV TOOLS</p><h2>DEBUG LOADOUT</h2></div><span class="esc">TAB TO CLOSE</span></div>
+        <p class="menu-copy">Режимы ниже являются частью этой одиночной sandbox игры.</p>
+        <label class="toggle-row"><span><b>AIM ASSIST</b><small>мягко доводит прицел до ближайшего дрона</small></span><input type="checkbox" id="aimAssist"><i></i></label>
+        <label class="toggle-row"><span><b>WALL VISION</b><small>подсвечивает противников сквозь стены</small></span><input type="checkbox" id="wallVision"><i></i></label>
+        <label class="toggle-row"><span><b>TRIGGERBOT</b><small>автоматически стреляет по цели в прицеле</small></span><input type="checkbox" id="triggerBot"><i></i></label>
+        <label class="toggle-row"><span><b>INFINITE AMMO</b><small>патроны не уменьшаются</small></span><input type="checkbox" id="infiniteAmmo"><i></i></label>
+        <label class="toggle-row"><span><b>GOD MODE</b><small>урон не снижает здоровье</small></span><input type="checkbox" id="godMode"><i></i></label>
+        <div class="menu-foot"><span>ARENA: SECTOR 07</span><span id="scoreMenu">SCORE 000000</span></div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
