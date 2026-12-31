@@ -1,50 +1,89 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neon Breach // Debug Arena</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070b" />
+  <meta name="description" content="Neon Breach — браузерный шутер от первого лица с чит-меню на Tab." />
+  <title>Neon Breach // FPS Arena</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="shell">
-    <section class="game-frame" aria-label="Игровое поле">
-      <canvas id="game" width="1280" height="720"></canvas>
+    <section class="game-frame" id="gameFrame" aria-label="Игровое поле">
+      <canvas id="game" width="960" height="540"></canvas>
+
       <div class="hud top-hud">
         <div class="brand"><span class="dot"></span> NEON BREACH</div>
-        <div class="status"><span id="waveLabel">WAVE 1</span><span id="fpsLabel">60 FPS</span></div>
+        <div class="status">
+          <span id="waveLabel">WAVE 1</span>
+          <span id="enemyLabel">HOSTILES 0</span>
+          <span id="fpsLabel">60 FPS</span>
+        </div>
       </div>
-      <div class="hud crosshair" id="crosshair">+</div>
+
+      <div class="hud crosshair" id="crosshair" aria-hidden="true"></div>
+      <div class="hit-marker" id="hitMarker" aria-hidden="true"></div>
+      <div class="reload-label hidden" id="reloadLabel">ПЕРЕЗАРЯДКА…</div>
+      <div class="vignette" id="damageVignette" aria-hidden="true"></div>
+
       <div class="hud bottom-hud">
         <div class="stat"><span class="label">HP</span><strong id="hpLabel">100</strong></div>
         <div class="health-bar"><i id="healthFill"></i></div>
-        <div class="ammo"><span id="ammoLabel">12</span><small>/ ∞</small></div>
-        <div class="hint">WASD move · mouse aim · click fire · Tab debug menu</div>
+        <div class="ammo"><span id="ammoLabel">12</span><small id="ammoMax">/ 12</small></div>
+        <div class="hint">WASD — движение · мышь — обзор · ЛКМ — огонь · R — перезарядка · Tab — чит-меню</div>
       </div>
+
       <div class="overlay" id="startOverlay">
         <div class="panel start-panel">
-          <p class="eyebrow">SINGLE PLAYER / SANDBOX</p>
-          <h1>ENTER THE<br><em>BREACH</em></h1>
-          <p>Очисти неоновую арену от дронов. Это твоя собственная тестовая игра: debug-режимы доступны в меню по <kbd>Tab</kbd>.</p>
+          <p class="eyebrow">SINGLE PLAYER / SANDBOX FPS</p>
+          <h1>NEON<br /><em>BREACH</em></h1>
+          <p>Шутер от первого лица. Зачищай неоновую арену от дронов и держись как можно дольше. Это твоя собственная тестовая игра — чит-меню открывается клавишей <kbd>Tab</kbd>.</p>
           <button id="startButton">ЗАПУСТИТЬ СИМУЛЯЦИЮ</button>
-          <div class="controls"><span><kbd>W A S D</kbd> движение</span><span><kbd>ЛКМ</kbd> огонь</span><span><kbd>Tab</kbd> меню</span></div>
+          <div class="controls">
+            <span><kbd>W A S D</kbd> движение</span>
+            <span><kbd>мышь</kbd> обзор</span>
+            <span><kbd>ЛКМ</kbd> огонь</span>
+            <span><kbd>R</kbd> перезарядка</span>
+            <span><kbd>Tab</kbd> чит-меню</span>
+          </div>
         </div>
       </div>
+
       <div class="overlay hidden" id="pauseOverlay">
-        <div class="panel pause-panel"><p class="eyebrow">SIMULATION PAUSED</p><h2>ПАУЗА</h2><p>Нажми <kbd>Tab</kbd>, чтобы вернуться в игру.</p></div>
+        <div class="panel pause-panel">
+          <p class="eyebrow">SIMULATION PAUSED</p>
+          <h2>ПАУЗА</h2>
+          <p>Кликни, чтобы продолжить. Или нажми <kbd>Tab</kbd>, чтобы открыть чит-меню.</p>
+        </div>
       </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="panel start-panel">
+          <p class="eyebrow">SIMULATION FAILED</p>
+          <h1>ТЫ<br /><em>ПОГИБ</em></h1>
+          <p>Волна: <b id="finalWave">1</b> · Счёт: <b id="finalScore">000000</b></p>
+          <button id="restartButton">ПОПРОБОВАТЬ СНОВА (ENTER)</button>
+        </div>
+      </div>
+
       <div class="debug-menu hidden" id="debugMenu">
-        <div class="menu-head"><div><p class="eyebrow">LOCAL DEV TOOLS</p><h2>DEBUG LOADOUT</h2></div><span class="esc">TAB TO CLOSE</span></div>
-        <p class="menu-copy">Режимы ниже являются частью этой одиночной sandbox игры.</p>
-        <label class="toggle-row"><span><b>AIM ASSIST</b><small>мягко доводит прицел до ближайшего дрона</small></span><input type="checkbox" id="aimAssist"><i></i></label>
-        <label class="toggle-row"><span><b>WALL VISION</b><small>подсвечивает противников сквозь стены</small></span><input type="checkbox" id="wallVision"><i></i></label>
-        <label class="toggle-row"><span><b>TRIGGERBOT</b><small>автоматически стреляет по цели в прицеле</small></span><input type="checkbox" id="triggerBot"><i></i></label>
-        <label class="toggle-row"><span><b>INFINITE AMMO</b><small>патроны не уменьшаются</small></span><input type="checkbox" id="infiniteAmmo"><i></i></label>
-        <label class="toggle-row"><span><b>GOD MODE</b><small>урон не снижает здоровье</small></span><input type="checkbox" id="godMode"><i></i></label>
+        <div class="menu-head">
+          <div><p class="eyebrow">LOCAL CHEAT MENU</p><h2>ЧИТ-МЕНЮ</h2></div>
+          <span class="esc">TAB — ЗАКРЫТЬ</span>
+        </div>
+        <p class="menu-copy">Встроенные читы для одиночной песочницы. Пока меню открыто, игра на паузе.</p>
+        <label class="toggle-row"><span><b>AIMBOT</b><small>аим: быстро доводит прицел до ближайшей видимой цели</small></span><input type="checkbox" id="aimAssist" /><i></i></label>
+        <label class="toggle-row"><span><b>WALLHACK (WH)</b><small>видит врагов сквозь стены: силуэты, здоровье и дистанцию</small></span><input type="checkbox" id="wallVision" /><i></i></label>
+        <label class="toggle-row"><span><b>TRIGGERBOT</b><small>тригер: сам стреляет, когда прицел на враге</small></span><input type="checkbox" id="triggerBot" /><i></i></label>
+        <label class="toggle-row"><span><b>INFINITE AMMO</b><small>бесконечные патроны — можно стрелять без перезарядки</small></span><input type="checkbox" id="infiniteAmmo" /><i></i></label>
+        <label class="toggle-row"><span><b>GOD MODE</b><small>анти-урон: здоровье не уменьшается</small></span><input type="checkbox" id="godMode" /><i></i></label>
         <div class="menu-foot"><span>ARENA: SECTOR 07</span><span id="scoreMenu">SCORE 000000</span></div>
       </div>
+
       <div class="toast" id="toast"></div>
     </section>
+    <p class="page-note">Одиночная sandbox-игра · все читы встроены в игру · <span id="pageVersion">v2.0</span></p>
   </main>
   <script src="game.js"></script>
 </body>
